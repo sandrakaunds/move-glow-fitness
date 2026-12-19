@@ -1,0 +1,518 @@
+﻿import { useState } from "react";
+import "./App.css";
+
+const YOUTUBE_VIDEO_ID = "N8c1XFODp9A";
+
+const workouts = [
+  { name: "Zumba Fitness", image: "01-zumba-dance.png", desc: "Dance, burn calories and enjoy every beat." },
+  { name: "Bollywood Dance", image: "02-bollywood-dance.png", desc: "Fun Bollywood dance fitness sessions." },
+  { name: "Strength Training", image: "03-resistance-band-training.png", desc: "Build strength using resistance bands." },
+  { name: "Home Workouts", image: "04-home-squat-workout.png", desc: "Effective workouts without gym equipment." },
+  { name: "Aerobics & Cardio", image: "05-stretching-cardio.png", desc: "Improve stamina and flexibility." }
+];
+
+const plans = [
+  { name: "Basic", price: "₹550", duration: "/ month", features: ["Workout videos", "Basic diet plan", "Progress tracking"] },
+  { name: "Glow", price: "₹1,100", duration: "/ month", popular: true, features: ["All workouts and dance classes", "Personalized diet plan", "AI trainer support", "Progress dashboard"] },
+  { name: "Transform", price: "₹1,500", duration: "/ month", features: ["90-day challenge access", "Online personal coaching", "Advanced nutrition plan", "Priority support"] }
+];
+
+function Header() {
+  return (
+    <header className="navbar">
+      <a className="brand" href="#home">
+        <span className="brand-icon">✿</span>
+        <span><strong>Move & Glow</strong><small>Online Dance & Fitness Academy</small></span>
+      </a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#classes">Classes</a>
+        <a href="#video">Our Video</a>
+        <a href="#trainer">AI Trainer</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="#membership">Membership</a>
+      </nav>
+      <a className="nav-button" href="#register">Register Now ↗</a>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="home">
+      <div className="hero-copy">
+        <span className="eyebrow">ONLINE WELLNESS & FITNESS ACADEMY</span>
+        <h1>DANCE. SWEAT.<br /><span>SMILE. REPEAT!</span></h1>
+        <h2>Online Training Every Day – No Gym Required!</h2>
+        <p>Dance fitness, home workouts, resistance-band exercises and guided nutrition to help you feel stronger and happier.</p>
+        <div className="hero-points">
+          <span>🏠 At-home workouts</span>
+          <span>📅 Daily classes</span>
+          <span>🔥 Body toning</span>
+          <span>🌿 Diet guidance</span>
+        </div>
+        <div className="hero-actions">
+          <a className="primary-button" href="#register">Start Your Fitness Journey →</a>
+          <a className="outline-button" href="#challenge">Join 90-Day Challenge</a>
+        </div>
+      </div>
+      <div className="hero-photo">
+        <img src="/images/08-move-and-glow-hero.png" alt="Move and Glow fitness trainer" />
+        <div className="photo-label">Move Today. Glow Tomorrow! 💛</div>
+      </div>
+    </section>
+  );
+}
+
+function VideoSection() {
+  return (
+    <section className="section video-section" id="video">
+      <span className="eyebrow">WELCOME TO MOVE & GLOW</span>
+      <h2>Feel the Energy. Join the Movement!</h2>
+      <p>Discover our dance, fitness and wellness academy.</p>
+      <div className="video-frame">
+        {YOUTUBE_VIDEO_ID ? (
+          <iframe
+            src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}`}
+            title="Move and Glow promotional video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        ) : (
+          <div className="video-placeholder">
+            <div className="play-icon">▶</div>
+            <h3>Your Move & Glow Promotional Video</h3>
+            <p>Your YouTube video will appear here.</p>
+            <small>Add your YouTube video ID in App.jsx when ready.</small>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Workouts() {
+  return (
+    <section className="section" id="classes">
+      <span className="eyebrow">FIND YOUR FAVOURITE ACTIVITY</span>
+      <h2>Choose Your Workout</h2>
+      <div className="workout-grid">
+        {workouts.map((workout) => (
+          <article className="workout-card" key={workout.name}>
+            <img src={`/images/${workout.image}`} alt={workout.name} />
+            <div className="card-content">
+              <h3>{workout.name}</h3>
+              <p>{workout.desc}</p>
+              <a href="#register">Explore Class →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function AITrainer() {
+  return (
+    <section className="feature-section" id="trainer">
+      <div className="feature-image">
+        <img src="/images/06-ai-talking-trainer.png" alt="AI Talking Fitness Trainer" />
+      </div>
+      <div className="feature-copy">
+        <span className="eyebrow">YOUR PERSONAL FITNESS COMPANION</span>
+        <h2>Meet Your AI Talking Trainer</h2>
+        <p>Your intelligent workout companion helps guide your exercises.</p>
+        <ul>
+          <li>✓ Demonstrates exercises</li>
+          <li>✓ Counts repetitions</li>
+          <li>✓ Repeats the workout beat</li>
+          <li>✓ Announces rest intervals</li>
+          <li>✓ Motivates your fitness journey</li>
+        </ul>
+        <a href="#register" className="primary-button">Meet Your Trainer →</a>
+      </div>
+    </section>
+  );
+}
+
+function Challenge() {
+  return (
+    <section className="challenge-section" id="challenge">
+      <img src="/images/07-transformation-progress.png" alt="Fitness transformation progress" />
+      <div>
+        <span className="eyebrow">YOUR NEXT 90 DAYS START HERE</span>
+        <h2>90-Day Transformation Challenge</h2>
+        <p>Build strength, improve stamina, work towards body toning and develop healthier habits.</p>
+        <ul>
+          <li>✓ Personalized workout schedule</li>
+          <li>✓ Diet and nutrition guidance</li>
+          <li>✓ Progress monitoring</li>
+          <li>✓ Exercise and recovery sessions</li>
+        </ul>
+        <a href="#membership" className="primary-button">Join the Challenge →</a>
+      </div>
+    </section>
+  );
+}
+
+function Nutrition() {
+  return (
+    <section className="feature-section nutrition" id="nutrition">
+      <div className="feature-image">
+        <img src="/images/09-diet-and-nutrition.png" alt="Healthy nutrition meal" />
+      </div>
+      <div className="feature-copy">
+        <span className="eyebrow">EAT WELL. FEEL WELL.</span>
+        <h2>Personalized Diet & Nutrition</h2>
+        <p>Practical meal guidance to complement your fitness routine.</p>
+        <ul>
+          <li>✓ Weight management plans</li>
+          <li>✓ Body toning nutrition</li>
+          <li>✓ Indian vegetarian options</li>
+          <li>✓ Non-vegetarian options</li>
+          <li>✓ Daily meal guidance</li>
+        </ul>
+        <a href="#register" className="primary-button">Explore Nutrition Plans →</a>
+      </div>
+    </section>
+  );
+}
+
+function Membership() {
+  const [selectedPlan, setSelectedPlan] = useState(null);
+  const [customer, setCustomer] = useState({
+    name: "",
+    phone: "",
+    email: ""
+  });
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [registrationComplete, setRegistrationComplete] = useState(false);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    const apiUrl = import.meta.env.VITE_API_BASE_URL;
+
+    if (!apiUrl) {
+      setMessage("Registration service is not connected yet. Please try again shortly.");
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const response = await fetch(`${apiUrl}/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          ...customer,
+          plan: selectedPlan.name,
+          amount: selectedPlan.amount,
+          currency: "INR"
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || "Registration could not be completed.");
+      }
+
+      setRegistrationComplete(true);
+
+    } catch (error) {
+      setMessage(error.message || "Unable to submit registration. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function closePopup() {
+    setSelectedPlan(null);
+    setRegistrationComplete(false);
+    setMessage("");
+    setCustomer({ name: "", phone: "", email: "" });
+  }
+
+  return (
+    <section className="section membership" id="membership">
+      <span className="eyebrow">FIND YOUR FITNESS PLAN</span>
+      <h2>Choose Your Membership</h2>
+
+      <div className="membership-grid">
+        {plans.map((plan) => (
+          <article
+            className={`plan-card ${plan.popular ? "popular" : ""}`}
+            key={plan.name}
+          >
+            {plan.popular && (
+              <span className="popular-label">MOST POPULAR</span>
+            )}
+
+            <h3>{plan.name}</h3>
+
+            <div className="price">
+              {plan.price}<small>{plan.duration}</small>
+            </div>
+
+            <ul>
+              {plan.features.map((item) => (
+                <li key={item}>✓ {item}</li>
+              ))}
+            </ul>
+
+            <button
+              type="button"
+              className="primary-button"
+              onClick={() => {
+                setSelectedPlan({
+                  name: plan.name,
+                  amount: Number(plan.price.replace(/[^\d]/g, ""))
+                });
+                setCustomer({ name: "", phone: "", email: "" });
+                setMessage("");
+                setRegistrationComplete(false);
+              }}
+            >
+              Choose {plan.name}
+            </button>
+          </article>
+        ))}
+      </div>
+
+      <p className="disclaimer">
+        Programme details and membership benefits will be confirmed during registration.
+      </p>
+
+      {selectedPlan && (
+        <div
+          className="membership-modal-overlay"
+          onClick={closePopup}
+        >
+          <div
+            className="membership-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="membership-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="modal-close"
+              aria-label="Close"
+              onClick={closePopup}
+            >
+              ×
+            </button>
+
+            {!registrationComplete ? (
+              <>
+                <h2 id="membership-modal-title">Join Move & Glow!</h2>
+
+                <h3>{selectedPlan.name} Membership</h3>
+
+                <div className="modal-price">
+                  ₹{selectedPlan.amount.toLocaleString("en-IN")} / month
+                </div>
+
+                <p>Scan the QR code to make your membership payment.</p>
+
+                <img
+                  className="payment-qr"
+                  src="/images/qr-codes/qr-codes.jpeg"
+                  alt="Move and Glow payment QR code"
+                />
+
+                <form onSubmit={handleSubmit}>
+                  <label>
+                    Full Name
+                    <input
+                      required
+                      value={customer.name}
+                      onChange={(e) =>
+                        setCustomer({ ...customer, name: e.target.value })
+                      }
+                      placeholder="Enter your full name"
+                    />
+                  </label>
+
+                  <label>
+                    Phone Number
+                    <input
+                      required
+                      type="tel"
+                      pattern="[0-9+() -]{8,18}"
+                      value={customer.phone}
+                      onChange={(e) =>
+                        setCustomer({ ...customer, phone: e.target.value })
+                      }
+                      placeholder="Enter your phone number"
+                    />
+                  </label>
+
+                  <label>
+                    Email Address
+                    <input
+                      required
+                      type="email"
+                      value={customer.email}
+                      onChange={(e) =>
+                        setCustomer({ ...customer, email: e.target.value })
+                      }
+                      placeholder="Enter your email address"
+                    />
+                  </label>
+
+                  <button
+                    className="primary-button"
+                    type="submit"
+                    disabled={loading}
+                  >
+                    {loading ? "Submitting..." : "Submit Registration →"}
+                  </button>
+                </form>
+
+                {message && (
+                  <p className="registration-error" role="alert">
+                    {message}
+                  </p>
+                )}
+
+                <small>
+                  Payment is subject to manual verification by Move & Glow.
+                </small>
+              </>
+            ) : (
+              <div className="registration-thank-you">
+                <div className="thank-you-icon">✓</div>
+
+                <h2 id="membership-modal-title">
+                  Thank You for Choosing Us!
+                </h2>
+
+                <p>
+                  Thank you for choosing Move & Glow!
+                </p>
+
+                <p>
+                  Our customer care team will reach you shortly.
+                </p>
+
+                <p>
+                  Please check your email for further details.
+                </p>
+
+                <p>
+                  Feel free to chat with us on WhatsApp.
+                </p>
+
+                <a
+                  className="primary-button whatsapp-button"
+                  href="https://wa.me/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Chat with us on WhatsApp
+                </a>
+
+                <button
+                  type="button"
+                  className="close-thank-you"
+                  onClick={closePopup}
+                >
+                  Close
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+function Registration() {
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setSubmitted(true);
+  }
+
+  return (
+    <section className="registration-section" id="register">
+      <div>
+        <span className="eyebrow">YOUR FITNESS JOURNEY BEGINS HERE</span>
+        <h2>Register Yourself Today!</h2>
+        <p>Join Move & Glow and take your first step towards a more active lifestyle.</p>
+        <img src="/images/01-zumba-dance.png" alt="Move and Glow dance fitness" />
+      </div>
+      <form className="registration-form" onSubmit={handleSubmit}>
+        <h3>Member Registration</h3>
+        <label>Full Name<input required placeholder="Enter your name" /></label>
+        <label>Email Address<input type="email" required placeholder="Enter your email" /></label>
+        <label>Mobile Number<input type="tel" required placeholder="Enter mobile number" /></label>
+        <label>Fitness Goal
+          <select required defaultValue="">
+            <option value="" disabled>Select your goal</option>
+            <option>Weight management</option>
+            <option>Body toning and strength</option>
+            <option>Dance fitness</option>
+            <option>General fitness</option>
+            <option>Flexibility and stamina</option>
+          </select>
+        </label>
+        <label>Interested Programme
+          <select defaultValue="Glow">
+            <option>Basic</option><option>Glow</option><option>Transform</option>
+          </select>
+        </label>
+        <button className="primary-button" type="submit">Submit Registration →</button>
+        {submitted && <p className="success-message">Thank you! Your form is ready for backend integration.</p>}
+        <small>Registration preview only. Connect a backend to securely save submissions.</small>
+      </form>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-brand">
+        <h2>🌻 Move & Glow</h2>
+        <p>Dance. Sweat. Smile. Repeat!</p>
+      </div>
+      <div><strong>Explore</strong><a href="#classes">Classes</a><a href="#trainer">AI Trainer</a><a href="#challenge">Challenge</a></div>
+      <div><strong>Wellness</strong><a href="#nutrition">Nutrition</a><a href="#membership">Membership</a><a href="#register">Register</a></div>
+      <div><strong>Powered by</strong><h3>BeeHub1 Technology</h3><p>Move Today. Glow Tomorrow. 💛</p></div>
+    </footer>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <VideoSection />
+        <Workouts />
+        <AITrainer />
+        <Challenge />
+        <Nutrition />
+        <Membership />
+        <Registration />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default App;
+
+
+
+
