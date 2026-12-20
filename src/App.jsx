@@ -435,45 +435,135 @@ function Membership() {
   );
 }
 function Registration() {
-  const [submitted, setSubmitted] = useState(false);
+  const [customer, setCustomer] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    fitnessGoal: ""
+  });
 
-  function handleSubmit(e) {
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [showThankYou, setShowThankYou] = useState(false);
+
+  async function handleSubmit(e) {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const apiUrl = import.meta.env.VITE_API_BASE_URL;
+
+      if (!apiUrl) {
+        throw new Error("Signup service is not connected yet.");
+      }
+
+      const response = await fetch(`${apiUrl}/newsletter`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(customer)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Unable to submit. Please try again.");
+      }
+
+      setShowThankYou(true);
+      setCustomer({ name: "", email: "", phone: "", fitnessGoal: "" });
+    } catch (error) {
+      setMessage(error.message || "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <section className="registration-section" id="register">
       <div>
         <span className="eyebrow">YOUR FITNESS JOURNEY BEGINS HERE</span>
-        <h2>Register Yourself Today!</h2>
-        <p>Join Move & Glow and take your first step towards a more active lifestyle.</p>
+        <h2>Get Fit. Feel Good. Glow!</h2>
+        <p>
+          Sign up for our FREE e-newsletter and receive free eBooks,
+          weight-loss tips and healthy lifestyle guidance.
+        </p>
         <img src="/images/01-zumba-dance.png" alt="Move and Glow dance fitness" />
       </div>
+
       <form className="registration-form" onSubmit={handleSubmit}>
-        <h3>Member Registration</h3>
-        <label>Full Name<input required placeholder="Enter your name" /></label>
-        <label>Email Address<input type="email" required placeholder="Enter your email" /></label>
-        <label>Mobile Number<input type="tel" required placeholder="Enter mobile number" /></label>
-        <label>Fitness Goal
-          <select required defaultValue="">
-            <option value="" disabled>Select your goal</option>
-            <option>Weight management</option>
-            <option>Body toning and strength</option>
-            <option>Dance fitness</option>
-            <option>General fitness</option>
-            <option>Flexibility and stamina</option>
+        <h3>Sign Up for Our FREE Newsletter</h3>
+
+        <label>
+          Full Name
+          <input required value={customer.name}
+            onChange={(e) => setCustomer({ ...customer, name: e.target.value })}
+            placeholder="Enter your full name" />
+        </label>
+
+        <label>
+          Email Address
+          <input required type="email" value={customer.email}
+            onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
+            placeholder="Enter your email address" />
+        </label>
+
+        <label>
+          Mobile Number
+          <input required type="tel" pattern="[0-9+() -]{8,18}"
+            value={customer.phone}
+            onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
+            placeholder="Enter your mobile number" />
+        </label>
+
+        <label>
+          Future Fitness Goal
+          <select required value={customer.fitnessGoal}
+            onChange={(e) => setCustomer({ ...customer, fitnessGoal: e.target.value })}>
+            <option value="" disabled>Select your future fitness goal</option>
+            <option value="Weight management">Weight management</option>
+            <option value="Body toning and strength">Body toning and strength</option>
+            <option value="Dance fitness">Dance fitness</option>
+            <option value="General fitness">General fitness</option>
+            <option value="Flexibility and stamina">Flexibility and stamina</option>
           </select>
         </label>
-        <label>Interested Programme
-          <select defaultValue="Glow">
-            <option>Basic</option><option>Glow</option><option>Transform</option>
-          </select>
-        </label>
-        <button className="primary-button" type="submit">Submit Registration →</button>
-        {submitted && <p className="success-message">Thank you! Your form is ready for backend integration.</p>}
-        <small>Registration preview only. Connect a backend to securely save submissions.</small>
+
+        <button className="primary-button" type="submit" disabled={loading}>
+          {loading ? "Submitting..." : "Submit Registration →"}
+        </button>
+
+        {message && <p className="registration-error" role="alert">{message}</p>}
+
+        <small>
+          FREE e-newsletters, eBooks and fitness tips. No membership required.
+        </small>
       </form>
+
+      {showThankYou && (
+        <div className="membership-modal-overlay"
+          onClick={() => setShowThankYou(false)}>
+          <div className="membership-modal" role="dialog" aria-modal="true"
+            onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="modal-close"
+              onClick={() => setShowThankYou(false)} aria-label="Close">×</button>
+
+            <div className="registration-thank-you">
+              <div className="thank-you-icon">✓</div>
+              <h2>Thank You for Signing Up!</h2>
+              <p>
+                You will receive a FREE e-newsletter and eBook with
+                helpful weight-loss tips and fitness guidance.
+              </p>
+              <p>Please check your email for your free resources.</p>
+              <button type="button" className="close-thank-you"
+                onClick={() => setShowThankYou(false)}>
+                Great! Thank You
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -512,6 +602,7 @@ function App() {
 }
 
 export default App;
+
 
 
 
