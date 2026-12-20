@@ -577,7 +577,25 @@ function Footer() {
       </div>
       <div><strong>Explore</strong><a href="#classes">Classes</a><a href="#trainer">AI Trainer</a><a href="#challenge">Challenge</a></div>
       <div><strong>Wellness</strong><a href="#nutrition">Nutrition</a><a href="#membership">Membership</a><a href="#register">Register</a></div>
-      <div><strong>Powered by</strong><h3>BeeHub1 Technology</h3><p>Move Today. Glow Tomorrow. 💛</p></div>
+      <div className="footer-company">
+  <strong>Powered by</strong>
+  <h3>
+    <a href="https://beehub1technology.netlify.app/" target="_blank" rel="noopener noreferrer">
+      BeeHub1 Technology
+    </a>
+  </h3>
+  <p>Move Today. Glow Tomorrow. 💛</p>
+  <div className="footer-socials">
+    <a href="https://www.facebook.com/profile.php?id=61597520800209"
+       target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.6v8z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/sandraswamy20252026/"
+       target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </div>
+</div>
     </footer>
   );
 }
@@ -602,6 +620,11 @@ function App() {
 }
 
 export default App;
+
+
+
+
+
 
 
 
