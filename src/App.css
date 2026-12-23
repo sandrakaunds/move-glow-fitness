@@ -468,3 +468,58 @@ button, input, select { font: inherit; }
     padding: 40px 5%;
   }
 }
+
+/* UPDATED MOVE & GLOW SECTION LAYOUT */
+
+/* Enquiry: Form LEFT, introduction RIGHT */
+.enquiry-section {
+  grid-template-columns: 1fr 1fr;
+}
+
+.enquiry-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.enquiry-intro {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* 90-Day Challenge: Text LEFT, image RIGHT */
+.challenge-section {
+  grid-template-columns: 1fr 1fr;
+}
+
+.challenge-section > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.challenge-section > img {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+  .enquiry-section {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiry-card,
+  .enquiry-intro {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .challenge-section {
+    grid-template-columns: 1fr;
+  }
+
+  .challenge-section > div,
+  .challenge-section > img {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
