@@ -606,6 +606,7 @@ function App() {
       <Header />
       <main>
         <Hero />
+            <EnquiryForm />
         <VideoSection />
         <Workouts />
         <AITrainer />
@@ -615,6 +616,16 @@ function App() {
         <Registration />
       </main>
       <Footer />
+      <a
+        className="floating-whatsapp"
+        href="https://wa.me/919765243706?text=Hello%20Move%20%26%20Glow!%20I%20would%20like%20to%20know%20more%20about%20your%20fitness%20programmes."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Move and Glow on WhatsApp"
+      >
+        <span>☏</span>
+        <span>Chat with Us</span>
+      </a>
     </>
   );
 }
@@ -629,4 +640,145 @@ export default App;
 
 
 
+
+
+
+
+function EnquiryForm() {
+  const [customer, setCustomer] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    fitnessGoal: ""
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const apiUrl = (import.meta.env.VITE_API_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
+
+      const response = await fetch(`${apiUrl}/enquiry`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(customer)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Unable to submit. Please try again.");
+      }
+
+      setSuccess(true);
+      setCustomer({
+        name: "",
+        phone: "",
+        email: "",
+        fitnessGoal: ""
+      });
+    } catch (error) {
+      setMessage(error.message || "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section className="enquiry-section" id="enquiry">
+      <div className="enquiry-intro">
+        <span className="eyebrow">LET'S BEGIN YOUR FITNESS JOURNEY</span>
+        <h2>Get in Touch with Move & Glow!</h2>
+        <p>
+          Tell us about your fitness goals. Our team will contact you
+          with information about our online fitness programmes.
+        </p>
+      </div>
+
+      <div className="enquiry-card">
+        {success ? (
+          <div className="registration-thank-you">
+            <div className="thank-you-icon">✓</div>
+            <h2>Thank You!</h2>
+            <p>Your enquiry has been submitted successfully.</p>
+            <p>Our team will contact you shortly.</p>
+            <button
+              className="primary-button"
+              onClick={() => setSuccess(false)}
+            >
+              Submit Another Enquiry
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit}>
+            <h3>Fitness Enquiry Form</h3>
+
+            <label>
+              Full Name
+              <input
+                type="text"
+                value={customer.name}
+                onChange={e => setCustomer({...customer, name: e.target.value})}
+                placeholder="Enter your full name"
+                required
+              />
+            </label>
+
+            <label>
+              Mobile Number
+              <input
+                type="tel"
+                value={customer.phone}
+                onChange={e => setCustomer({...customer, phone: e.target.value})}
+                placeholder="Enter your mobile number"
+                required
+              />
+            </label>
+
+            <label>
+              Email Address
+              <input
+                type="email"
+                value={customer.email}
+                onChange={e => setCustomer({...customer, email: e.target.value})}
+                placeholder="Enter your email address"
+                required
+              />
+            </label>
+
+            <label>
+              Fitness Goal
+              <select
+                value={customer.fitnessGoal}
+                onChange={e => setCustomer({...customer, fitnessGoal: e.target.value})}
+                required
+              >
+                <option value="">Select your fitness goal</option>
+                <option value="Weight management">Weight management</option>
+                <option value="Body toning and strength">Body toning and strength</option>
+                <option value="Dance fitness">Dance fitness</option>
+                <option value="General fitness">General fitness</option>
+                <option value="Flexibility and stamina">Flexibility and stamina</option>
+              </select>
+            </label>
+
+            <button className="primary-button" type="submit" disabled={loading}>
+              {loading ? "Submitting..." : "Submit Enquiry →"}
+            </button>
+
+            {message && <p className="registration-error">{message}</p>}
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}
 

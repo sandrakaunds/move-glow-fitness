@@ -42,3 +42,9 @@ move-glow-trust-policy.json
 *.before-thankyou
 *.backup
 move-glow-trust-policy.json
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env

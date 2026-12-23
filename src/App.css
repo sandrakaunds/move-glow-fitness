@@ -356,3 +356,115 @@ button, input, select { font: inherit; }
   transform: translateY(-3px);
 }
 
+
+/* Floating WhatsApp Contact Button */
+.floating-whatsapp {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  background: #25D366;
+  color: white;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease;
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-4px);
+}
+
+.floating-whatsapp span:first-child {
+  font-size: 23px;
+}
+
+@media (max-width: 480px) {
+  .floating-whatsapp {
+    right: 14px;
+    bottom: 14px;
+    padding: 12px 16px;
+  }
+}
+
+/* Move & Glow Fitness Enquiry Form */
+.enquiry-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+  padding: 65px 7%;
+  background: linear-gradient(120deg, #fff1a3, #fffdf1);
+}
+
+.enquiry-intro h2 {
+  font-size: clamp(27px, 3vw, 39px);
+  margin: 12px 0;
+  color: #23602b;
+}
+
+.enquiry-intro p {
+  line-height: 1.8;
+  color: #64744e;
+  margin-bottom: 24px;
+}
+
+.enquiry-card {
+  background: white;
+  padding: 30px;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px #957b3020;
+}
+
+.enquiry-card h3 {
+  font-size: 25px;
+  margin-bottom: 20px;
+  color: #28602b;
+}
+
+.enquiry-card form {
+  display: grid;
+  gap: 14px;
+}
+
+.enquiry-card label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #205b2b;
+}
+
+.enquiry-card input,
+.enquiry-card select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e7dba8;
+  border-radius: 9px;
+  background: #fffef8;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.enquiry-card button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.enquiry-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 650px) {
+  .enquiry-section {
+    grid-template-columns: 1fr;
+    padding: 40px 5%;
+  }
+}
