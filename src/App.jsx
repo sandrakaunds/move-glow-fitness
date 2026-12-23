@@ -662,7 +662,7 @@ function EnquiryForm() {
     setMessage("");
 
     try {
-      const apiUrl = (import.meta.env.VITE_API_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
+      const apiUrl = (import.meta.env.VITE_API_BASE_URL || "https://6fiq0r0uo5.execute-api.ap-south-1.amazonaws.com").replace(/\/$/, "");
 
       const response = await fetch(`${apiUrl}/enquiry`, {
         method: "POST",
@@ -781,4 +781,5 @@ function EnquiryForm() {
     </section>
   );
 }
+
 
